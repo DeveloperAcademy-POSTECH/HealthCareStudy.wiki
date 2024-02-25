@@ -94,3 +94,27 @@ OCKContactViewController 의 서브클래스이며 OCKSimpleContactController , 
 
 ### OCKSimpleContactViewController
 Simple 과 동일한 구조로 Detailed 정보를 표시한다.
+
+
+## OCKGraphable 파일내의 프로토콜들
+
+### OCKCartesianGridProtocol
+그래프에 그려질 수 있는 뷰나 레이어는 이 프로토콜을 준수한다. 
+x축의 최소 - 최대값 , y축의 최소 - 최대값. 디폴트 값은 100
+
+### OCKSinglePlotable : OCKCartesianGridProtocol
+하나의 데이터 시리즈만을 그리는 뷰는 이 프로토콜을 준수한다. [CGPoint]로 데이터 포인트 값을 받는다
+
+### OCKMultiPlotable : OCKCartesianGridProtocol
+다수개의 데이터 시리즈를 지원하는 뷰는 이 프로토콜을 준수한다. 데이터 시리즈는 [OCKDataSeries] 값으로 받는다.
+그래프의 Bounds 는 시리즈 내의 각 값의 flatMap을 통해 최대. 최소값을 구한 뒤 디폴트 값과의 비교를 통해 정한다.
+
+### OCKGradientPlotable
+gradientLayer: CAGradientLayer 변수와 pointsLayer: CAShapeLayer 변수, 그리고 makePath() 함수로 이루어진 프로토콜.
+drawPoints() 명령으로 그래프를 그린다.
+
+
+### struct OCKDataSeries : Equatable
+챠트에 그려질 데이터 그룹 하나를 나타냄. 대부분의 경우, CareKit은 다수개의 데이터 시리즈를 받아서 그리는데, 몇 개의 데이터 시리즈가 하나의 축 위에서 쉽게 비교할 수 있도록 하기 위함이다. 
+각 데이터 시리즈가 dataPoints: [CGPoint] 를 가지므로, [OCKDataSeries]는 dataPoints 의 배열이 되는 구조. 
+title 과 size 외에 gradient의 Start/End Color 값을 가짐.
