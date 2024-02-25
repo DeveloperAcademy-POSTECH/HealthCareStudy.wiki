@@ -59,4 +59,38 @@ HealthKit으로부터 어떻게 outcome 값을 얻어오는지에 대한 설정
 컨트롤러가 변하면 업데이트 되는 카드. 뷰는 헤더뷰와 완료 버튼을 가지고 있다. 뷰 영역 전체가 Tap 가능하다.
 CareKit에서, 이 뷰는 테스크의 특정 이벤트를 표시하기 위해 사용된다. 버튼의 상태는 이벤트의 완료 상태를 나타낸다.
 뷰는 observed controller에 의해 업데이트 된다. 기본적으로, 컨트롤러로부터의 데이터가 뷰에 매핑된다. 뷰를 리턴하는 클로저에 의해 커스터마이즈 가능. 컨트롤러다 변할 때마다 호출되는 클로저. 
-카드 스타일링 지원 careKitStyle(_:)
+카드는 careKitStyle(_:) 를 이용해 스타일링 할 수 있다.
+
+### InstructionsTaskView
+컨트롤러가 변하면 업데이트를 받는 카드. 뷰는 헤더뷰, 멀티-라인 레이블, 그리고 완료 버튼을 가지고 있음.
+CareKit에서, 이 뷰는 테스크를 위한 특정 이벤트를 디스플레이하기 위한 것이다. 버튼의 상태는 이벤트의 완료상태를 나타낸다.
+옵저브하는 컨트롤러를 업데이트 한다. 기본적으로, 컨트롤러로부터 오는 데이터는 뷰에 매핑된다. 매핑은 뷰를 리턴하는 클로저에 의해 커스터마이즈 될 수 있다. 클로저는 컨트롤러가 변경될 때 마다 호출된다. 
+카드는 careKitStyle(_:) 를 이용해 스타일링 할 수 있다.
+
+### NumericProgressTaskView
+진행단계와 목표 값에 대해 헤더, 인스트럭션 그리고 인디케이터를 표시하는 카드.
+CareKit에서, 이 뷰는 테스크의 특정 이벤트를 디스플레이하기 위해 사용됨
+
+### OCKCartesianGraphView
+축 위에 OCKMultiGraphableView를 표시한다. 초기화메소드는 enum값인 PlotType을 받아서 몇 가지 일반적인 그래프 타입 중 선택할 수 있도록 한다.
+
+
+### OCKView
+UIView의 서브클래스, OCKStylable 프로토콜을 준수한다.
+
+### OCKStylable 프로토콜
+OCKStyler 타입의 customStyle 변수 , style() 함수 , styleDidChange() 함수에 대한 구현 선언
+
+### OCKStyler 프로토콜
+color : OCKColorStyler , dimension : OCKDimensionStyler , animation : OCKAnimationStyler , appearance : OCKAppearanceStyler 에 대한 구현 선언.
+OCKColorStyler 는 시스템 컬러들에 대한 매칭 값을 가지는 프로토콜이며, OCKDimensionStyler 는 크기에 대한 기본값을 가지는 프로토콜, OCKAnimationStyler는 뷰 애니메이션의 stateChangeDuration 값(0.2)을 가지는 프로토콜, OCKAppearanceStyler는 쉐도우, 라인너비, 코너 래디우스 등의 기본값을 가지는 프로토콜임. 전반적으로는 look & feel 영역을 담당하는 기본값들을 가지고 있는 프로토콜. OCKStylable 을 준수하는 OCKView는 기본적으로 레이블 컬러와 생긴 모양등이 통일성을 가지게 된다.
+
+
+## ViewControllers
+
+### OCKSimpleContactViewController
+OCKContactViewController 의 서브클래스이며 OCKSimpleContactController , OCKSimpleContactViewSynchronizer 프로토콜 준수
+연락처는 OCKSynchronizedStoreManager 에 있는 연락처를 이용해 초기화 하고 싱크로나이즈 한다.
+
+### OCKSimpleContactViewController
+Simple 과 동일한 구조로 Detailed 정보를 표시한다.
