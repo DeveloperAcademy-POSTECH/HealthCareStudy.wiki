@@ -1,19 +1,6 @@
 # CareKit
 
-## OCKStore
-CareKit 에서 사용하는 디폴트 저장공간. 아래에 깔린 데이터 베이스는 코어 데이터임. 디폴트 저장소이다보니, 준수하는 프로토콜이 많은데, 아래는 인스턴스를 가지는 델리게이트 프로토콜들만 나열한 것.
-* OCKCarePlanStoreDelegate, 
-* OCKContactStoreDelegate, 
-* OCKOutcomeStoreDelegate, 
-* OCKPatientStoreDelegate, 
-* OCKResetDelegate, 
-* OCKTaskStoreDelegate 
 
-
-## OCKSynchronizedStoreManager
-OCKStore를 준수하는 모든 종류의 스토어들을 wrap하고 CareKit 뷰로의 동기화를 제공한다.
-스토어의 활동을 listening하는 컨트롤러는 스스로를 store delegate로 설정한다.
-OCKPatientStoreDelegate, OCKCarePlanStoreDelegate, OCKContactStoreDelegate, OCKTaskStoreDelegate, OCKOutcomeStoreDelegate 준수. 
 
 
 ## Delegate가 아닌 프로토콜
