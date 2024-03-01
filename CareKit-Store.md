@@ -45,47 +45,33 @@ let entities: [OCKEntity] 배열은 수정된 엔티티들이 데이터베이스
 let knowledgeVector: KnowledgeVector 각 디바이스들이 리비전 레코드를 작성한 순간 알고 있는 다른 디바이스들의 상태 값을 나타낸다. knowledge vector 는 Lamport Timestamps 라고도 하며, 싱크된 클락이 없는 상태에서 싱크를 맞추기 위한 기법.
 
 ### struct OCKCarePlan: Codable, Equatable, Identifiable, OCKAnyCarePlan
-/// An `OCKCarePlan` represents a set of tasks, including both interventions and assesments, that a patient is supposed to complete as part of his
-/// or her treatment for a specific condition. For example, a care plan for obesity may include tasks requiring the patient to exercise, record their
-/// weight, and log meals. As the care plan evolves with the patient's progress, the care provider may modify the exercises and include notes each
-/// time about why the changes were made.
-
+OCKCarePlan 은 특정 조건에서 환자가 치료의 일환으로 완료하게 되는 테스크의 세트를 나타냄. 교육과 평가를 포함함. 예를 들어, 비만을 위한 케어 플랜은 환자가 운동을 하는 것, 체중을 재는 것, 식사를 기록하는 것을 포함하고 있다. 
+케어 플랜이 환자의 진행단계에 따라 발전함에 따라, 케어 공급자는 운동을 수정할 수 있으며, 변경이 생기게 된 이유에 대해 매번 노트를 포함한다.
 
 ### struct OCKContact: Codable, Equatable, Identifiable, OCKAnyContact
-/// An `OCKContact` represents a contact that a user may want to get in touch with. A contact may be a care provider, a friend, or a family
-/// member. Contacts must have at least a name, and may optionally have numerous other addresses at which to be contacted.
+OCKContact 는 사용자가 연락을 취하기를 원할만한 연락처를 나타낸다. 연락처는 케어 제공자, 친구 또는 가족 구성원이 될 수 있다. 연락처는 최소한 이름을 가지고 있어야 하며, 부가적으로 다양한 다른 연락처들을 가질 수 있음.
 
 ### struct OCKHealthKitTask: Codable, Equatable, OCKAnyVersionableTask, OCKAnyMutableTask
-/// An `OCKHealthKitTask` represents some task or action that a patient is supposed to perform. Tasks are optionally associable with an `OCKCarePlan`
-/// and must have a unique id and schedule. The schedule determines when and how often the task should be performed, and the
-/// `impactsAdherence` flag may be used to specify whether or not the patients adherence to this task will affect their daily completion rings.
+OCKHealthKitTask 는 환자가 수행하게 될 어떤 테스크나 액션을 나타낸다. 테스크는 옵셔널하게 OCKCarePlan과 연결될 수 있으며 고유의 id와 스케쥴을 가지고 있어야 한다. 스케쥴은 그 테스크가 언제 , 얼마나 자주 수행되어야 하는지를 결정하며, 'impactsAdherence' 플래그는 환자가 이 테스크를 엄격하게 따라야 하는지가 매일의 완성 링에 영향을 미칠지에 대한 것을 지정하기 위해 사용된다. 
+
+역자 참고 : 'adherence'는 환자가 처방에 엄격하게 따르는 것을 의미하고, 'concordance'는 환자와 의사가 처방에 상호 동의하는 것, 'persistence'는 환자가 처방에 따라 약물을 복용하는 것, 'compliance'는 환자가 의사의 처방에 수동적으로 따르는 것으로 분류된다
 
 
 ### struct OCKOutcome: Codable, Equatable, Identifiable, OCKAnyOutcome
-/// An `OCKOutcome` represents the outcome of an event corresponding to a task. An outcome may have 0 or more values associated with it.
-/// For example, a task that asks a patient to measure their temperature will have events whose outcome will contain a single value representing
-/// the patient's temperature.
+OCKOutcome은 테스크에 해당하는 이벤트의 결과물을 나타낸다. 결과물은 연관된 0 또는 그 이상의 값을 가질 수 있다. 예를 들어, 환자에게 체온을 측정하도록 요청하는 테스크는 결과물로 환자의 체온을 나타내는 하나의 값을 가질 것이다. 
 
 
 ### struct OCKPatient: Codable, Equatable, Identifiable, OCKAnyPatient
 환자를 나타내는 구조체
 
 ### struct OCKTask: Codable, Equatable, OCKAnyVersionableTask, OCKAnyMutableTask
-/// An `OCKTask` represents some task or action that a patient is supposed to perform. Tasks are optionally associable with an `OCKCarePlan`
-/// and must have a unique id and schedule. The schedule determines when and how often the task should be performed, and the
-/// `impactsAdherence` flag may be used to specify whether or not the patients adherence to this task will affect their daily completion rings.
+OCKTask 는 환자가 수행하게 될 테스크 또는 액션을 나타낸다. 테스크는 옵셔널하게 OCKCarePlan과 연결될 수 있으며 고유의 id와 스케쥴을 가지고 있어야 한다. 스케쥴은 그 테스크가 언제 , 얼마나 자주 수행되어야 하는지를 결정하며, 'impactsAdherence' 플래그는 환자가 이 테스크를 엄격하게 따라야 하는지가 매일의 완성 링에 영향을 미칠지에 대한 것을 지정하기 위해 사용된다. 
+
 
 ### typealias OCKStoreProtocol = OCKPatientStore & OCKCarePlanStore & OCKContactStore & OCKEventStore
 (typealias OCKAnyStoreProtocol = OCKAnyPatientStore & OCKAnyCarePlanStore & OCKAnyContactStore & OCKAnyEventStore)
-/// CareKit can support any store that conforms to this protocol. The `OCKStore` class included in CareKit is a CoreData store that the implements
-/// `OCKStoreProtocol` to provide on device storage. Support for other databases such as JSON files, REST API's, websockets, and 3rd part databases
-/// can be added by conforming them to `OCKStoreProtocol`.
-///
-/// `OCKStoreProtocol` requires that a minimum level of functionality be provided, and then provides enhanced functionality via protocol extensions.
-/// The methods provided by protocol extensions are naive implementations and are not efficient. Developers may wish to use the customization points
-/// on `OCKStoreProtocol` to provide more efficient implementations that take advantage of the underlying database's native features.
-///
-/// - Remark: All methods defined in this protocol are required to be implemented as batch operations and should function as transactions.
-/// If any one operation should fail, the state of the store should be returned to the state it was in before the transaction began. For example,
-/// if an attempt to save an array of 10 outcomes fails on the 6th outcome, the first successfully persisted 6 outcomes must be rolled back to restore
-/// the store to the state it was in prior to the transaction.
+CareKit은 이 프로토콜을 준수한다면 어떤 저장소든 지원한다. CareKit 안에 포함되어 있는 OCKStore 클래스는 다바이스 내에서 저장공간을 제공하기 위해 만들어진 OCKStoreProtocol을 준수하는 CoreData 저장소이다. 다른 데이터베이스들 예를 들어 JSON 파일, REST API, 웹소켓, 그리고 다른 제3자 데이터베이스들 역시 OCKStoreProtocol을 준수하도록 해서 추가 가능하다.
+OCKStoreProtocol 는 최소 레벨의 기능을 제공하기를 요구하는데, 추가적인 기능 개선은 프로토콜 확장을 통해 제공 가능하다.
+프로토콜 확장으로 제공되는 메소드들은 나이브한(세련되지 않은) 구현 이며 효과적이지 않다. 개발자들은 커스터마이즈 포인트인 OCKStoreProtocol을 이용해서 아래에 깔린 데이터베이스가 제공하는 네이티브 기능들을 활용해 더 효과적인 구현을 제공하길 원할 것이다.
+
+- 주목: 이 프로토콜에 정의된 모든 메소드들은 배치 오퍼레이션으로 구현되어야 하며 트랜젝션으로 기능해야 한다. 어떤 동작이든 하나가 실패하면 저장소의 상태는 트랜젝션이 시작되기 전의 상태로 리턴될 수 있어야 한다. 예를 들어, 10개의 결과물의 배열을 저장하려고 시도하는데, 6번째 결과물이 실패한 경우, 첫 번째 성공적으로 저장된 6개의 결과물들이 되돌려져서 저장소를 트랜젝션 이전의 상태로 복구되어야 한다. 
